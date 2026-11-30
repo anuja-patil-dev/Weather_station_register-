@@ -1,0 +1,15 @@
+@if(error){
+    <p>{{error}}</p>
+}
+@else {
+<p> Name:{{StationInfo?.name}}</p>
+<p> Altitude:{{StationInfo?.altitude}}</p>
+<p>Contact Info</p>
+<p>Name:{{StationInfo?.contact.name}}</p>
+<p>Email:{{StationInfo?.contact.email}}</p>
+<p>sensors</p>
+@for(item of StationInfo?.sensors;track $index){
+    <p>{{item}}</p>
+}
+<a href="" [routerLink]="['/stations',StationInfo?.id,'edit']">Edit</a>
+}

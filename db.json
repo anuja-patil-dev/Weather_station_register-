@@ -1,0 +1,42 @@
+{
+  "stations": [
+    {
+      "id": 3,
+      "name": "Mahabaleshwar Ridge",
+      "altitude": 1353,
+      "contact": {
+        "name": "Sneha Patil",
+        "email": "sneha@stations.in"
+      },
+      "sensors": [
+        "rain",
+        "wind"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Mumbai Colaba",
+      "altitude": 11,
+      "contact": {
+        "name": "Arjun Shah",
+        "email": "arjun@stations.in"
+      },
+      "sensors": [
+        "humidity",
+        "temperature"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Nashik Gangapur",
+      "altitude": 600,
+      "contact": {
+        "name": "Kavita Deshmukh",
+        "email": "kavita@stations.in"
+      },
+      "sensors": [
+        "rain"
+      ]
+    }
+  ]
+}

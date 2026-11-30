@@ -1,0 +1,26 @@
+<input type="text" [(ngModel)]="search" class="m-3" placeholder="search ..">
+
+<div>
+@if(loading){
+    <p>Loading…</p>
+}
+@else if (error) {
+    <p>{{error}}</p>
+}
+@else if (filterStation.length>0) {
+    <div class="row">
+     @for(item of filterStation;track item.id){
+       <div class="col col-md-4 border p-3">
+       <p>{{item.id}}</p>
+      <a href="" [routerLink]="['/stations',item.id]">{{item.name}}</a>
+      <p>Altitude:{{item.altitude}}</p>
+      <button type="button" class="btn btn-outline-secondary" (click)="deleteStation(item.id,item.name)">Delete</button>
+       </div>
+    }@empty {
+        <p>No stations yet</p>
+    }
+    </div>
+   
+}
+</div>
+<button type="button" class="btn btn-outline-success mt-3" routerLink="/stations/new">Add Station</button>

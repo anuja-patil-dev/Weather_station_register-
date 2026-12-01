@@ -9,7 +9,7 @@
     </div>
     <div>
        <label for="">Altitude</label>
-       <input type="text" placeholder="enter name" formControlName="altitude">
+       <input type="number" placeholder="enter name" formControlName="altitude">
        @if(altitude.touched && altitude.invalid){
         <p>Altitude must be 0 or more.</p>
        }
@@ -22,7 +22,7 @@
     <p>Contact name is required</p>
   }
   <label for="">Email</label>
-  <input type="text" formControlName="email">
+  <input type="email" formControlName="email">
   @if(contact.get('email')?.touched && contact.get('email')?.invalid){
     <p>Enter a valid email</p>
   }

@@ -32,11 +32,11 @@
     <input type="text" [formControlName]="i">
     <button type="button" (click)="removeSensor($index)">remove</button>
  }
- <button (click)="addSensor()">Add sensor</button>
+ <button (click)="addSensor()" type="button">Add sensor</button>
     </div>
     @if(saveError){
         <p>{{saveError}}</p>
     }
-    <button type="submit">save</button>
+    <button type="submit" [disabled]="saving">save</button>
     <button type="button" (click)="back()">Cancle</button>
 </form>

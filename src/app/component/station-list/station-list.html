@@ -7,7 +7,8 @@
 @else if (error) {
     <p>{{error}}</p>
 }
-@else if (filterStation.length>0) {
+@else  {
+      <p>Updated {{secondAgo}} seconds ago</p>
     <div class="row">
      @for(item of filterStation;track item.id){
        <div class="col col-md-4 border p-3">
@@ -23,4 +24,5 @@
    
 }
 </div>
+
 <button type="button" class="btn btn-outline-success mt-3" routerLink="/stations/new">Add Station</button>

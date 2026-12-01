@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { StationsService } from '../../service/stations-service';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Station } from '../../Model/stationtype';
 
 @Component({
@@ -10,7 +10,7 @@ import { Station } from '../../Model/stationtype';
   templateUrl: './station-information.html',
 })
 export class StationInformation implements OnInit {
-  constructor(private data:StationsService,private route:ActivatedRoute,private cdr:ChangeDetectorRef){}
+  constructor(private data:StationsService,private route:ActivatedRoute,private cdr:ChangeDetectorRef,private router:Router){}
   id:number | null =null
   StationInfo:Station | null =null
   error:string=''
@@ -34,6 +34,9 @@ export class StationInformation implements OnInit {
     this.error=''
    }
  
+}
+back(){
+  this.router.navigate(['/stations'])
 }
 
 }

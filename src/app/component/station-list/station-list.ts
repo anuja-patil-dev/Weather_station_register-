@@ -44,7 +44,10 @@ export class StationList implements OnInit,OnDestroy {
       tap((tick)=>console.log(tick)),
       map((tick)=>tick+1),
       takeUntil(this.destroy$)
-    ).subscribe((second)=>this.secondAgo=second)
+    ).subscribe(second => {
+    this.secondAgo = second;
+    this.cdr.markForCheck();
+  });
   }
   ngOnDestroy(): void {
     this.destroy$.next()
@@ -69,9 +72,7 @@ export class StationList implements OnInit,OnDestroy {
     catch(error){
       this.deleteError='Could not delete. Try again.'
     }
-    finally{
-      this.deleteError=''
-    }
+    
 
   }
   

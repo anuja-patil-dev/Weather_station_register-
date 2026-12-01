@@ -1,17 +1,17 @@
 {
   "stations": [
     {
-      "id": 3,
       "name": "Mahabaleshwar Ridge",
-      "altitude": 1353,
+      "altitude": 1356,
       "contact": {
         "name": "Sneha Patil",
         "email": "sneha@stations.in"
       },
       "sensors": [
-        "rain",
+        "rain 0",
         "wind"
-      ]
+      ],
+      "id": 3
     },
     {
       "id": 4,

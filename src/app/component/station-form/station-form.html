@@ -1,1 +1,42 @@
-<p>station-form works!</p>
+
+<form action="" [formGroup]="form" (ngSubmit)="save()">
+    <div>
+       <label for="">name</label>
+       <input type="text" placeholder="enter name" formControlName="name">
+       @if(name.touched && name.invalid){
+        <p>Name is required (at least 3 letters)</p>
+       }
+    </div>
+    <div>
+       <label for="">Altitude</label>
+       <input type="text" placeholder="enter name" formControlName="altitude">
+       @if(altitude.touched && altitude.invalid){
+        <p>Altitude must be 0 or more.</p>
+       }
+    </div>
+    <p>contact Details</p>
+    <div formGroupName="contact">
+        <label for="">Name</label>
+  <input type="text" name="" id="" formControlName="name">
+  @if(contact.get('name')?.touched && contact.get('name')?.invalid){
+    <p>Contact name is required</p>
+  }
+  <label for="">Email</label>
+  <input type="text" formControlName="email">
+  @if(contact.get('email')?.touched && contact.get('email')?.invalid){
+    <p>Enter a valid email</p>
+  }
+    </div>
+    <div formArrayName="sensors">
+ @for(sensor of sensors.controls; track $index;let i=$index){
+    <input type="text" [formControlName]="i">
+    <button type="button" (click)="removeSensor($index)">remove</button>
+ }
+ <button (click)="addSensor()">Add sensor</button>
+    </div>
+    @if(saveError){
+        <p>{{saveError}}</p>
+    }
+    <button type="submit">save</button>
+    <button type="button" (click)="back()">Cancle</button>
+</form>

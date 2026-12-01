@@ -17,7 +17,7 @@ export class StationsService {
         return firstValueFrom(this.http.post<Station>(this.api,station))
     }
     update(station:Station):Promise<Station>{
-        return firstValueFrom(this.http.put<Station>(this.api,station))
+        return firstValueFrom(this.http.put<Station>(`${this.api}/${station.id}`,station))
     }
     delete(id:number):Promise<Station>{
         return firstValueFrom(this.http.delete<Station>(`${this.api}/${id}`))

@@ -4,6 +4,7 @@ import { StationForm } from './component/station-form/station-form';
 import { StationInformation } from './component/station-information/station-information';
 import { Login } from './component/login/login';
 import { NotFound } from './component/not-found/not-found';
+import { AuthGuard } from './guard/auth-guard';
 
 export const routes: Routes = [
     {
@@ -17,7 +18,8 @@ export const routes: Routes = [
     },
     {
         path:'stations/new',
-        component:StationForm
+        component:StationForm,
+        canActivate:[AuthGuard]
     },
     {
         path:'stations/:id',
@@ -25,7 +27,8 @@ export const routes: Routes = [
     },
     {
         path:'stations/:id/edit',
-        component:StationForm
+        component:StationForm,
+        canActivate:[AuthGuard]
     },
     {
         path:'login',

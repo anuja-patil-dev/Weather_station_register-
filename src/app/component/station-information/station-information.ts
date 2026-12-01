@@ -14,13 +14,20 @@ export class StationInformation implements OnInit {
   id:number | null =null
   StationInfo:Station | null =null
   error:string=''
+  notFound:boolean=false
  async ngOnInit(){
+  this.id=Number(this.route.snapshot.paramMap.get('id'));
+  if(Number.isNaN(this.id)){
+   this.notFound=true
+   return
+  }
    try{
-    this.id=Number(this.route.snapshot.paramMap.get('id'));
+    
    this.StationInfo=await this.data.getById(this.id)
    this.cdr.markForCheck()
    }
    catch(error){
+    this.notFound=true
    this.error='Station not found'
    }
    finally{

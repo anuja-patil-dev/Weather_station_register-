@@ -1,7 +1,10 @@
 @if(error){
     <p>{{error}}</p>
 }
-@else {
+@else if (notFound) {
+    <p>Station not found</p>
+}
+@else if(StationInfo) {
 <p> Name:{{StationInfo?.name}}</p>
 <p> Altitude:{{StationInfo?.altitude}}</p>
 <p>Contact Info</p>
